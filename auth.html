@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ========================================
+         1. PAGE SETTINGS
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Account | Tubig Padala</title>
+
+
+    <!-- ========================================
+         2. CSS FILES
+    ========================================= -->
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================
+         3. HEADER / NAVIGATION
+    ========================================= -->
+
+    <header class="header">
+
+        <div class="container nav-wrap">
+
+            <!-- Website Logo -->
+            <a class="brand" href="index.html">
+
+                <img
+                    src="hi.png"
+                    alt="Tubig Padala"
+                >
+
+            </a>
+
+
+            <!-- Back to Website -->
+            <a class="btn light" href="index.html">
+                ← Back to Website
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         4. MAIN ACCOUNT CONTENT
+    ========================================= -->
+
+    <main class="account-wrap">
+
+        <section class="card account-card">
+
+            <!-- Account Heading -->
+            <span class="eyebrow">
+                TUBIG PADALA ACCOUNT
+            </span>
+
+            <h1 id="formTitle">
+                Welcome Back
+            </h1>
+
+            <p id="formIntro">
+                Sign in to place orders and manage your account.
+            </p>
+
+
+            <!-- ========================================
+                 5. LOGIN AND REGISTER TABS
+            ========================================= -->
+
+            <div class="account-tabs">
+
+                <button
+                    id="showLogin"
+                    class="active"
+                    type="button"
+                >
+                    Login
+                </button>
+
+                <button
+                    id="showRegister"
+                    type="button"
+                >
+                    Create Account
+                </button>
+
+            </div>
+
+
+            <!-- ========================================
+                 6. LOGIN FORM
+            ========================================= -->
+
+            <form id="loginForm">
+
+                <!-- Email Address -->
+                <label>
+                    Email Address
+
+                    <input
+                        id="loginEmail"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+
+
+                <!-- Password -->
+                <label>
+                    Password
+
+                    <input
+                        id="loginPassword"
+                        type="password"
+                        autocomplete="current-password"
+                        minlength="6"
+                        required
+                    >
+                </label>
+
+
+                <!-- Login Button -->
+                <button
+                    class="btn primary wide"
+                    type="submit"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <!-- ========================================
+                 7. REGISTRATION FORM
+            ========================================= -->
+
+            <form id="registerForm" hidden>
+
+                <!-- Full Name -->
+                <label>
+                    Full Name
+
+                    <input
+                        id="regName"
+                        maxlength="100"
+                        autocomplete="name"
+                        required
+                    >
+                </label>
+
+
+                <!-- Email Address -->
+                <label>
+                    Email Address
+
+                    <input
+                        id="regEmail"
+                        type="email"
+                        autocomplete="email"
+                        required
+                    >
+                </label>
+
+
+                <!-- Contact Number -->
+                <label>
+                    Contact Number
+
+                    <input
+                        id="regPhone"
+                        type="tel"
+                        maxlength="20"
+                        autocomplete="tel"
+                        required
+                    >
+                </label>
+
+
+                <!-- Password -->
+                <label>
+                    Password
+
+                    <input
+                        id="regPassword"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+                </label>
+
+
+                <!-- Confirm Password -->
+                <label>
+                    Confirm Password
+
+                    <input
+                        id="regConfirm"
+                        type="password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+                </label>
+
+
+                <!-- Create Account Button -->
+                <button
+                    class="btn primary wide"
+                    type="submit"
+                >
+                    Create Member Account
+                </button>
+
+            </form>
+
+
+            <!-- ========================================
+                 8. AUTHENTICATION MESSAGE
+            ========================================= -->
+
+            <p
+                id="authMessage"
+                class="message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+
+            <!-- ========================================
+                 9. GUEST INFORMATION
+            ========================================= -->
+
+            <small class="muted">
+                Guest users can browse the website.
+                A member account is required to place an order.
+            </small>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         10. JAVASCRIPT
+    ========================================= -->
+
+    <script
+        type="module"
+        src="auth.js"
+    ></script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+
+/* ========================================
+   ACCOUNT WRAPPER
+======================================== */
+
+.account-wrap {
+    min-height: calc(100vh - 100px);
+
+    display: grid;
+    place-items: center;
+
+    padding: 40px 18px;
+    background: #f1f8fb;
+}
+
+/* ========================================
+   ACCOUNT CARD
+======================================== */
+
+.account-card {
+    width: min(100%, 520px);
+    padding: clamp(24px, 5vw, 42px);
+}
+
+.account-card h1 {
+    color: #075b91;
+    font-size: clamp(28px, 5vw, 38px);
+    margin: 8px 0;
+}
+
+/* ========================================
+   ACCOUNT FORM
+======================================== */
+
+.account-card form {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.account-card label {
+    display: grid;
+    gap: 7px;
+    font-weight: 600;
+}
+
+.account-card input {
+    width: 100%;
+    padding: 13px;
+
+    border: 1px solid #d7e3ea;
+    border-radius: 9px;
+
+    font: inherit;
+}
+
+/* ========================================
+   ACCOUNT TABS
+======================================== */
+
+.account-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 22px 0 8px;
+}
+
+.account-tabs button {
+    flex: 1;
+    padding: 11px;
+
+    border: 1px solid #d9e7ed;
+    background: #f5fafc;
+    border-radius: 9px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Active Tab */
+
+.account-tabs button.active {
+    background: #075b91;
+    color: white;
+    border-color: #075b91;
+}
+
+/* ========================================
+   MUTED TEXT
+======================================== */
+
+.account-card .muted {
+    display: block;
+    margin-top: 18px;
+    line-height: 1.5;
+}

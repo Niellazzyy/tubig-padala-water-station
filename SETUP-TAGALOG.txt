@@ -1,0 +1,69 @@
+TUBIG PADALA - SETUP GUIDE (MEMBER + OPERATOR MODES)
+
+A. FILES
+1. Keep these files in one folder:
+   index.html, style.css, script.js, firebase.js, auth.html, auth.js,
+   member.html, member.js, admin.html, admin.js, admin.css, account.css,
+   firestore.rules
+2. Keep your original image assets in the same folder:
+   tubig.padala.logo.png, last1.png, download.png,
+   fb.logo.png, ig.logo.avif, yt.logo.png
+3. Open the folder in VS Code and run index.html using Live Server.
+   Do not open it using file://.
+
+B. FIREBASE AUTHENTICATION
+1. Firebase Console > Authentication > Get started.
+2. Sign-in method > enable Email/Password > Save.
+3. Authentication > Settings > Authorized domains: make sure your GitHub Pages
+   domain is listed when using the deployed website.
+4. Member accounts are created from auth.html. The registration code always sets
+   role='member'. Do not add an Operator option to public registration.
+
+C. CREATE THE OPERATOR ACCOUNT (ONE TIME)
+1. Firebase Console > Authentication > Users > Add user.
+2. Create the operator email and password yourself. Do not publish the password.
+3. Open the new user and copy its UID.
+4. In admin.js replace REPLACE_WITH_OPERATOR_UID in OPERATOR_UIDS with that UID.
+5. In firestore.rules replace REPLACE_WITH_OPERATOR_UID with the SAME UID.
+6. Firebase Console > Firestore Database > Rules > paste firestore.rules > Publish.
+7. Open admin.html and sign in using the operator account.
+   Only the UID allowlisted in the code AND Firestore Rules can manage records.
+
+D. MEMBER / GUEST / OPERATOR DEMO
+- Guest: can browse products, read instructions and send an inquiry; cannot place
+  an order until signing in or creating a member account.
+- Member: can update name, phone and delivery address; can see only their own
+  order history; can place Cash on Delivery orders.
+- Operator: can view all orders, change order status, mark COD payments as Paid,
+  add/edit/delete products, and review/resolve customer inquiries.
+
+E. PRODUCTS
+- The site initially shows Mineral Water (₱45) and Purified Water (₱40).
+- Add a product in Operator Panel. Use an image filename that exists in the same
+  project folder, e.g. download.png. The product will then load from Firestore.
+- If you add custom products, their product IDs are saved in order items.
+
+F. IMPORTANT SECURITY NOTES
+- Never put an operator password in HTML or JavaScript.
+- Never let users choose their own role. Public sign-up creates member accounts only.
+- Firestore Rules are the real access control; hiding buttons in the browser is not
+  security. Keep the operator UID allowlist identical in admin.js and Firestore Rules.
+- The Firebase web config is intended to be public; database access is controlled
+  by Authentication and Firestore Rules, not by hiding the config.
+- This is a school-project demonstration. For a real business, validate product
+  prices and totals on a trusted server/Cloud Function, enable Firebase App Check,
+  add anti-spam/rate limiting, and provide a privacy notice because names, phone
+  numbers and delivery addresses are personal information.
+
+G. TEST BEFORE PRESENTATION
+1. Open index.html in a private/incognito browser: browse as Guest.
+2. Try Place Order: it should ask the guest to log in.
+3. Create a member account at auth.html, then place a COD order.
+4. Open member.html: update profile and verify the order appears in history.
+5. Sign out. Open admin.html using the operator account.
+6. Change the order status, mark COD as Paid, add a test product, and submit an
+   inquiry from Get in Touch. Confirm it appears in the operator dashboard.
+7. Test mobile view using Chrome DevTools device toolbar.
+
+NOTE: Existing old test Firestore rules must be replaced. Do not leave rules that
+allow every visitor to read/write/delete all database documents.

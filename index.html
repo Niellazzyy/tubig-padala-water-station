@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#075b91">
+
+    <title>Tubig Padala Water Station</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+    <header class="header">
+        <div class="container nav-wrap">
+
+            <a class="brand" href="#home" data-panel-link="home">
+                <img src="hi.png" alt="Tubig Padala logo">
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+            <nav class="nav" id="mainNav">
+
+                <a class="nav-link active" href="#home" data-panel-link="home">
+                    Home
+                </a>
+
+                <a class="nav-link" href="#products" data-panel-link="products">
+                    Products
+                </a>
+
+                <a class="nav-link" href="#how-to-order" data-panel-link="how-to-order">
+                    How to Order
+                </a>
+
+                <a class="nav-link" href="#contact" data-panel-link="contact">
+                    Get in Touch
+                </a>
+
+                <a class="cart-nav" href="auth.html" id="accountLink">
+                    Login / Register
+                </a>
+
+                <button class="cart-nav" id="goToCart">
+                    Cart <span id="cartCount">0</span>
+                </button>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- HOME PANEL -->
+        <section class="panel active" id="home" data-panel="home">
+
+            <!-- HERO SECTION -->
+<div class="hero">
+    <div class="container hero-grid">
+
+        <div>
+            <span class="eyebrow">
+                TUBIG PADALA WATER STATION
+            </span>
+
+            <h1>
+                Fresh na inuming tubig,
+                <em>on the way sa bahay nyo!</em>
+            </h1>
+
+        
+            <div class="actions">
+                <button class="btn primary" data-go-panel="products">
+                    ORDER NOW
+                </button>
+
+                <button class="btn light" data-go-panel="how-to-order">
+                    How it works
+                </button>
+            </div>
+
+        
+        </div>
+
+    </div>
+</div>
+
+
+            
+        
+        </section>
+
+
+        <!-- PRODUCTS PANEL -->
+        <section class="panel" id="products" data-panel="products">
+
+            <div class="container section">
+
+                <!-- SECTION TITLE -->
+                <div class="section-title">
+                    <span class="eyebrow">OUR PRODUCTS</span>
+                    <h2>Choose Your Water</h2>
+                    <p>Select the type of drinking water you need.</p>
+                </div>
+
+
+                <!-- PRODUCT SEARCH -->
+                <div class="toolbar">
+
+                    <label class="search">
+                        ⌕
+                        <input
+                            id="productSearch"
+                            type="search"
+                            placeholder="Search water products..."
+                        >
+                    </label>
+
+                    
+
+                </div>
+
+
+                <!-- PRODUCT LIST -->
+                <div class="products" id="productGrid">
+
+                    <!-- MINERAL WATER -->
+                    <article class="product-card" data-search="mineral water">
+
+                        <img src="download.png" alt="Mineral water gallon">
+
+                        <div>
+                            <span class="tag">DAILY REFRESHMENT</span>
+
+                            <h3>Mineral Water</h3>
+
+                            <p>
+                                Clean and refreshing, perfect pang-araw-araw!
+                            </p>
+
+                            <strong class="price">
+                                ₱45.00 <small>/ gallon</small>
+                            </strong>
+
+                            <button class="btn primary add-button" data-product="mineral">
+                                Add to Order
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- PURIFIED WATER -->
+                    <article class="product-card" data-search="purified water">
+
+                        <img src="download.png" alt="Purified water gallon">
+
+                        <div>
+                            <span class="tag">EVERYDAY DRINKING</span>
+
+                            <h3>Purified Water</h3>
+
+                            <p>
+                                Malinis at fresh, swak sa everyday drinking!
+                            </p>
+
+                            <strong class="price">
+                                ₱40.00 <small>/ gallon</small>
+                            </strong>
+
+                            <button class="btn primary add-button" data-product="purified">
+                                Add to Order
+                            </button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p id="noResults" class="notice" hidden>
+                    No matching product found.
+                </p>
+
+
+                <!-- CHECKOUT SECTION -->
+                <div class="checkout">
+
+                    <!-- ORDER SUMMARY -->
+                    <section class="card">
+
+                        <span class="eyebrow">YOUR ORDER</span>
+
+                        <h2>Order Summary</h2>
+
+                        <div id="cartItems">
+                            <p class="empty">
+                                Your cart is empty. Choose a product first.
+                            </p>
+                        </div>
+
+                        <div class="total">
+                            <span>Total amount</span>
+                            <b id="cartTotal">₱0.00</b>
+                        </div>
+
+                        <small class="muted">
+                            Delivery fee is included.
+                        </small>
+
+                    </section>
+
+
+                    <!-- DELIVERY INFORMATION -->
+                    <section class="card">
+
+                        <span class="eyebrow">CHECKOUT</span>
+
+                        <h2>Delivery Information</h2>
+
+                        <form id="orderForm">
+
+                            <label>
+                                Full Name
+
+                                <input
+                                    id="customerName"
+                                    maxlength="100"
+                                    autocomplete="name"
+                                    placeholder="Enter your full name"
+                                    required
+                                >
+                            </label>
+
+
+                            <label>
+                                Contact Number
+
+                                <input
+                                    id="customerPhone"
+                                    type="tel"
+                                    maxlength="20"
+                                    autocomplete="tel"
+                                    placeholder="09XXXXXXXXX"
+                                    required
+                                >
+                            </label>
+
+
+                            <label>
+                                Complete Delivery Address
+
+                                <textarea
+                                    id="customerAddress"
+                                    rows="3"
+                                    maxlength="500"
+                                    placeholder="House number, street, barangay, city..."
+                                    required
+                                ></textarea>
+                            </label>
+
+
+                            <!-- PAYMENT METHOD -->
+                            <fieldset>
+
+                                <legend>Payment Method</legend>
+
+                                <label class="payment">
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="Cash on Delivery"
+                                        checked
+                                    >
+
+                                    <span>
+                                        <b>Cash on Delivery</b>
+
+                                        <small>
+                                            Pay in cash when your order arrives.
+                                        </small>
+                                    </span>
+
+                                </label>
+
+                            </fieldset>
+
+
+                            <!-- SUBMIT ORDER -->
+                            <button
+                                class="btn primary wide"
+                                id="submitOrder"
+                                type="submit"
+                            >
+                                Place Order →
+                            </button>
+
+                            <p
+                                id="orderMessage"
+                                class="message"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                        </form>
+
+                    </section>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- HOW TO ORDER PANEL -->
+        <section
+            class="panel"
+            id="how-to-order"
+            data-panel="how-to-order"
+        >
+
+            <div class="container section">
+
+                <div class="section-title">
+                    <span class="eyebrow">SIMPLE AND EASY</span>
+                    <h2>How to Order</h2>
+                    <p>
+                        Get your drinking water in four simple steps.
+                    </p>
+                </div>
+
+
+                <!-- ORDERING STEPS -->
+                <div class="steps">
+
+                    <article>
+                        <i>🛒</i>
+                        <span>STEP 01</span>
+
+                        <h3>Choose Your Water</h3>
+
+                        <p>
+                            Browse our products and select mineral or purified water.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <i>➕</i>
+                        <span>STEP 02</span>
+
+                        <h3>Add to Order</h3>
+
+                        <p>
+                            Choose how many gallons you need and check your summary.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <i>📝</i>
+                        <span>STEP 03</span>
+
+                        <h3>Enter Your Details</h3>
+
+                        <p>
+                            Provide your name, contact number, and delivery address.
+                        </p>
+                    </article>
+
+
+                    <article>
+                        <i>🚚</i>
+                        <span>STEP 04</span>
+
+                        <h3>Wait for Delivery</h3>
+
+                        <p>
+                            Confirm your order and pay in cash when it arrives.
+                        </p>
+                    </article>
+
+                </div>
+
+
+                <!-- CALL TO ACTION -->
+                <div class="cta">
+
+                    <div>
+                        <h3>Ready to place your order?</h3>
+
+                        <p>
+                            Choose the water that fits your everyday needs.
+                        </p>
+                    </div>
+
+                    <button class="btn primary" data-go-panel="products">
+                        Browse Products →
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- CONTACT PANEL -->
+        <section class="panel" id="contact" data-panel="contact">
+
+            <div class="container section">
+
+                <div class="section-title">
+                    <span class="eyebrow">GET IN TOUCH</span>
+                    <h2>We're Here to Help</h2>
+
+                    <p>
+                        Questions about your order?
+                        Reach out through our support channels.
+                    </p>
+                </div>
+
+
+                <div class="contact-grid">
+
+                    <!-- SOCIAL MEDIA AND SUPPORT -->
+                    <section class="card">
+
+                        <h2>Contact Support</h2>
+
+                        <p class="muted">
+                            Connect with Tubig Padala online.
+                        </p>
+
+
+                        <a
+                            class="social"
+                            href="https://www.facebook.com/daniel.morales.273563"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img src="fb.logo.png" alt="">
+
+                            <span>
+                                <b>Facebook</b>
+                                <small>Visit our Facebook account</small>
+                            </span>
+
+                            ↗
+                        </a>
+
+
+                        <a
+                            class="social"
+                            href="https://www.instagram.com/niellazyy/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img src="ig.logo.avif" alt="">
+
+                            <span>
+                                <b>Instagram</b>
+                                <small>Follow us on Instagram</small>
+                            </span>
+
+                            ↗
+                        </a>
+
+
+                        <a
+                            class="social"
+                            href="https://www.youtube.com/@DanielMorales-z4z/posts"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img src="yt.logo.png" alt="">
+
+                            <span>
+                                <b>YouTube</b>
+                                <small>Visit our YouTube channel</small>
+                            </span>
+
+                            ↗
+                        </a>
+
+
+                       
+
+                    </section>
+
+
+                    <!-- INQUIRY FORM -->
+                    <section class="card">
+
+                        <h2>Send an Inquiry</h2>
+
+                        <form id="inquiryForm">
+
+                            <label>
+                                Your Name
+
+                                <input
+                                    id="inquiryName"
+                                    required
+                                    maxlength="100"
+                                >
+                            </label>
+
+
+                            <label>
+                                Email Address
+
+                                <input
+                                    id="inquiryEmail"
+                                    type="email"
+                                    required
+                                    maxlength="150"
+                                >
+                            </label>
+
+
+                            <label>
+                                Message
+
+                                <textarea
+                                    id="inquiryText"
+                                    rows="3"
+                                    required
+                                    maxlength="1000"
+                                ></textarea>
+                            </label>
+
+
+                            <button class="btn primary" type="submit">
+                                Send Inquiry
+                            </button>
+
+                            <p
+                                id="inquiryMessage"
+                                class="message"
+                                role="status"
+                            ></p>
+
+                        </form>
+
+                    </section>
+
+
+                    <!-- FREQUENTLY ASKED QUESTIONS -->
+                    <section class="card">
+
+                        <h2>Frequently Asked Questions</h2>
+
+                        <label class="search">
+                            ⌕
+                            <input
+                                id="faqSearch"
+                                type="search"
+                                placeholder="Search help topics..."
+                            >
+                        </label>
+
+
+                        <div id="faqList">
+
+                            <details>
+                                <summary>
+                                    How do I place an order?
+                                </summary>
+
+                                <p>
+                                    Choose a product, add it to your cart,
+                                    enter your delivery information, and
+                                    select Place Order.
+                                </p>
+                            </details>
+
+
+                            <details>
+                                <summary>
+                                    What payment method is available?
+                                </summary>
+
+                                <p>
+                                    Cash on Delivery is available.
+                                    Please prepare payment when your order arrives.
+                                </p>
+                            </details>
+
+
+                            <details>
+                                <summary>
+                                    When do I pay?
+                                </summary>
+
+                                <p>
+                                    You pay in cash upon delivery.
+                                    Payment is marked pending until collected.
+                                </p>
+                            </details>
+
+
+                            <details>
+                                <summary>
+                                    How can I contact Tubig Padala?
+                                </summary>
+
+                                <p>
+                                    Use the Facebook, Instagram, and YouTube
+                                    links listed here.
+                                </p>
+                            </details>
+
+
+                            <details>
+                                <summary>
+                                    Can I change or cancel my order?
+                                </summary>
+
+                                <p>
+                                    Contact the water station directly
+                                    as soon as possible to ask about changes.
+                                </p>
+                            </details>
+
+                        </div>
+
+
+                        <p id="faqNoResults" class="notice" hidden>
+                            No matching help topic found.
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="container footer-inner">
+
+            <img src="hi.png" alt="Tubig Padala logo">
+
+            <p>
+                © 2026 Tubig Padala Water Station.
+                Website project for educational purposes.
+            </p>
+
+            <div>
+                <a href="#home" data-panel-link="home">Home</a>
+
+                <a href="auth.html">Member Login</a>
+
+                <a href="admin.html">Operator</a>
+
+                <a href="#home" data-panel-link="home">
+                    Back to Top ↑
+                </a>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- NOTIFICATION TOAST -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>

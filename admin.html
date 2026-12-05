@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ========================================
+         1. PAGE SETTINGS
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Operator Panel | Tubig Padala</title>
+
+
+    <!-- ========================================
+         2. CSS FILES
+    ========================================= -->
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="account.css">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- ========================================
+         3. OPERATOR HEADER
+    ========================================= -->
+
+    <header class="admin-header">
+
+        <!-- Website Logo and Page Title -->
+        <a href="index.html">
+
+            <img
+                src="hi.png"
+                alt="Tubig Padala"
+            >
+
+            <b>OPERATOR PANEL</b>
+
+        </a>
+
+
+        <!-- Header Navigation -->
+        <div>
+
+            <a href="index.html">
+                ← View Website
+            </a>
+
+            <button
+                id="logout"
+                class="btn light"
+                type="button"
+                hidden
+            >
+                Sign Out
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         4. MAIN CONTENT
+    ========================================= -->
+
+    <main class="admin-main">
+
+
+        <!-- ========================================
+             5. OPERATOR LOGIN
+        ========================================= -->
+
+        <section
+            class="login card"
+            id="loginCard"
+        >
+
+            <span class="eyebrow">
+                AUTHORIZED ACCESS
+            </span>
+
+            <h1>Operator Login</h1>
+
+            <p>
+                Sign in using the operator account
+                registered in Firebase Authentication.
+            </p>
+
+
+            <!-- Login Form -->
+            <form id="loginForm">
+
+                <!-- Email -->
+                <label>
+                    Email
+
+                    <input
+                        id="email"
+                        type="email"
+                        required
+                    >
+                </label>
+
+
+                <!-- Password -->
+                <label>
+                    Password
+
+                    <input
+                        id="password"
+                        type="password"
+                        required
+                    >
+                </label>
+
+
+                <!-- Sign In Button -->
+                <button
+                    class="btn primary wide"
+                    id="loginButton"
+                    type="submit"
+                >
+                    Sign In
+                </button>
+
+
+                <!-- Login Message -->
+                <p
+                    id="loginMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ========================================
+             6. OPERATOR DASHBOARD
+        ========================================= -->
+
+        <section id="dashboard" hidden>
+
+
+            <!-- ========================================
+                 7. DASHBOARD HEADER
+            ========================================= -->
+
+            <div class="dash-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TUBIG PADALA MANAGEMENT
+                    </span>
+
+                    <h1>Operator Dashboard</h1>
+
+                    <p id="welcome"></p>
+
+                </div>
+
+
+                <!-- Refresh Dashboard -->
+                <button
+                    class="btn light"
+                    id="refresh"
+                    type="button"
+                >
+                    Refresh Data
+                </button>
+
+            </div>
+
+
+            <!-- ========================================
+                 8. DASHBOARD STATISTICS
+            ========================================= -->
+
+            <div class="stats">
+
+                <!-- Total Orders -->
+                <article class="card">
+
+                    Total Orders
+
+                    <strong id="totalOrders">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <!-- Pending Orders -->
+                <article class="card">
+
+                    Pending Orders
+
+                    <strong id="pendingOrders">
+                        0
+                    </strong>
+
+                </article>
+
+
+                <!-- Delivered Sales -->
+                <article class="card">
+
+                    Delivered Sales
+
+                    <strong id="sales">
+                        ₱0.00
+                    </strong>
+
+                </article>
+
+            </div>
+
+
+            <!-- ========================================
+                 9. CUSTOMER ORDERS
+            ========================================= -->
+
+            <section class="card">
+
+                <h2>Customer Orders</h2>
+
+
+                <!-- Orders Table -->
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total / COD</th>
+                                <th>Order Status</th>
+                                <th>Payment</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- Orders Loaded from Firestore -->
+                        <tbody id="orders"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Order Message -->
+                <p
+                    id="orderMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- ========================================
+                 10. MANAGE PRODUCTS
+            ========================================= -->
+
+            <section class="card">
+
+                <h2>Manage Products</h2>
+
+                <p class="muted">
+                    Products added here appear in the customer website.
+                </p>
+
+
+                <!-- Product Form -->
+                <form
+                    id="productForm"
+                    class="operator-product-form"
+                >
+
+                    <!-- Hidden Product ID -->
+                    <input
+                        id="productId"
+                        type="hidden"
+                    >
+
+
+                    <!-- Product Name -->
+                    <label>
+                        Product Name
+
+                        <input
+                            id="productName"
+                            required
+                            maxlength="80"
+                            placeholder="e.g. Mineral Water"
+                        >
+                    </label>
+
+
+                    <!-- Product Price -->
+                    <label>
+                        Price per gallon (₱)
+
+                        <input
+                            id="productPrice"
+                            type="number"
+                            min="1"
+                            step="0.01"
+                            required
+                        >
+                    </label>
+
+
+                    <!-- Product Image -->
+                    <label>
+                        Image filename
+
+                        <input
+                            id="productImage"
+                            placeholder="download.png"
+                        >
+                    </label>
+
+
+                    <!-- Product Description -->
+                    <label>
+                        Description
+
+                        <input
+                            id="productDescription"
+                            maxlength="180"
+                            placeholder="Short product description"
+                        >
+                    </label>
+
+
+                    <!-- Save Product -->
+                    <button
+                        class="btn primary"
+                        type="submit"
+                    >
+                        Save Product
+                    </button>
+
+
+                    <!-- Clear Product Form -->
+                    <button
+                        class="btn light"
+                        type="button"
+                        id="clearProduct"
+                    >
+                        Clear
+                    </button>
+
+                </form>
+
+
+                <!-- Product List from Firestore -->
+                <div
+                    id="productList"
+                    class="operator-product-list"
+                ></div>
+
+
+                <!-- Product Message -->
+                <p
+                    id="productMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- ========================================
+                 11. CUSTOMER INQUIRIES
+            ========================================= -->
+
+            <section class="card">
+
+                <h2>Customer Inquiries</h2>
+
+
+                <!-- Inquiries Loaded from Firestore -->
+                <div id="inquiries">
+                    No inquiries yet.
+                </div>
+
+
+                <!-- Inquiry Message -->
+                <p
+                    id="inquiryMessage"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- ========================================
+         12. JAVASCRIPT
+    ========================================= -->
+
+    <script
+        type="module"
+        src="admin.js"
+    ></script>
+
+</body>
+</html>

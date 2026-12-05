@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- ========================================
+         1. PAGE SETTINGS
+    ========================================= -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Member Account | Tubig Padala</title>
+
+
+    <!-- ========================================
+         2. CSS FILES
+    ========================================= -->
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="admin.css">
+
+</head>
+
+<body class="admin-body">
+
+    <!-- ========================================
+         3. MEMBER HEADER
+    ========================================= -->
+
+    <header class="admin-header">
+
+        <a href="index.html">
+            <img
+                src="hi.png"
+                alt="Tubig Padala"
+            >
+
+            <b>MEMBER ACCOUNT</b>
+        </a>
+
+        <div>
+            <a href="index.html">View Website</a>
+
+            <button
+                id="logout"
+                class="btn light"
+                type="button"
+            >
+                Sign Out
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- ========================================
+         4. MAIN CONTENT
+    ========================================= -->
+
+    <main class="admin-main">
+
+        <!-- Loading Message -->
+        <section id="memberLoading" class="card">
+            Loading your account...
+        </section>
+
+
+        <!-- ========================================
+             5. MEMBER ACCOUNT AREA
+        ========================================= -->
+
+        <div id="memberArea" hidden>
+
+            <!-- Dashboard Heading -->
+            <div class="dash-head">
+
+                <div>
+                    <span class="eyebrow">
+                        CUSTOMER SPACE
+                    </span>
+
+                    <h1>My Account</h1>
+
+                    <p id="memberEmail"></p>
+                </div>
+
+            </div>
+
+
+            <!-- ========================================
+                 6. MEMBER GRID
+            ========================================= -->
+
+            <div class="member-grid">
+
+
+                <!-- ========================================
+                     7. ACCOUNT SETTINGS
+                ========================================= -->
+
+                <section class="card">
+
+                    <h2>Account Settings</h2>
+
+                    <form id="profileForm">
+
+                        <!-- Full Name -->
+                        <label>
+                            Full Name
+
+                            <input
+                                id="profileName"
+                                maxlength="100"
+                                required
+                            >
+                        </label>
+
+
+                        <!-- Email Address -->
+                        <label>
+                            Email Address
+
+                            <input
+                                id="profileEmail"
+                                disabled
+                            >
+                        </label>
+
+
+                        <!-- Contact Number -->
+                        <label>
+                            Contact Number
+
+                            <input
+                                id="profilePhone"
+                                maxlength="20"
+                                required
+                            >
+                        </label>
+
+
+                        <!-- Delivery Address -->
+                        <label>
+                            Delivery Address
+
+                            <textarea
+                                id="profileAddress"
+                                maxlength="500"
+                                rows="3"
+                            ></textarea>
+                        </label>
+
+
+                        <!-- Save Button -->
+                        <button
+                            class="btn primary"
+                            type="submit"
+                        >
+                            Save Changes
+                        </button>
+
+
+                        <!-- Profile Message -->
+                        <p
+                            id="profileMessage"
+                            class="message"
+                        ></p>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ========================================
+                     8. ORDER HISTORY
+                ========================================= -->
+
+                <section class="card">
+
+                    <h2>My Order History</h2>
+
+                    <div id="myOrders">
+                        Loading orders...
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ========================================
+         9. JAVASCRIPT
+    ========================================= -->
+
+    <script
+        type="module"
+        src="member.js"
+    ></script>
+
+</body>
+</html>

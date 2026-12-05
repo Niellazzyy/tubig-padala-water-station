@@ -1,0 +1,357 @@
+
+/* ========================================
+   ADMIN GENERAL
+======================================== */
+
+body.admin-body {
+    background: #f1f8fb;
+    min-height: 100vh;
+}
+
+/* ========================================
+   ADMIN HEADER
+======================================== */
+
+.admin-header {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid #dceaf1;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+}
+
+.admin-header a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #075b91;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.admin-header img {
+    width: 130px;
+    height: 58px;
+    object-fit: contain;
+}
+
+/* ========================================
+   ADMIN MAIN CONTENT
+======================================== */
+
+.admin-main {
+    width: min(1160px, 90%);
+    margin: 45px auto;
+}
+
+/* ========================================
+   LOGIN SECTION
+======================================== */
+
+.login {
+    max-width: 440px;
+    margin: 50px auto;
+}
+
+.login h1,
+.dash-head h1 {
+    color: #075b91;
+    font-size: 30px;
+}
+
+.login > p,
+.dash-head p {
+    font-size: 13px;
+    color: #6c8190;
+    margin: 5px 0 18px;
+}
+
+.login label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 14px 0;
+}
+
+.login input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #dceaf1;
+    border-radius: 9px;
+
+    margin-top: 5px;
+}
+
+/* ========================================
+   DASHBOARD HEADER
+======================================== */
+
+.dash-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   DASHBOARD STATISTICS
+======================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.stats .card {
+    font-size: 13px;
+    color: #6c8190;
+}
+
+.stats strong {
+    display: block;
+
+    color: #075b91;
+    font-size: 30px;
+
+    margin-top: 8px;
+}
+
+/* ========================================
+   TABLE
+======================================== */
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px;
+
+    border-bottom: 1px solid #edf3f6;
+
+    font-size: 12px;
+    vertical-align: top;
+}
+
+th {
+    background: #eff9fd;
+    color: #31536b;
+}
+
+td {
+    color: #466176;
+}
+
+/* ========================================
+   ADMIN SELECT
+======================================== */
+
+.admin-select {
+    padding: 7px;
+
+    border: 1px solid #dceaf1;
+    border-radius: 7px;
+
+    background: #fff;
+    font-size: 11px;
+}
+
+/* ========================================
+   MESSAGE
+======================================== */
+
+.message {
+    font-size: 12px;
+    margin-top: 12px;
+    color: #b33b3b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   MEMBER SECTION
+======================================== */
+
+.member-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 22px;
+}
+
+.member-grid form {
+    display: grid;
+    gap: 13px;
+}
+
+.member-grid label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+.member-grid input,
+.member-grid textarea,
+.operator-product-form input {
+    width: 100%;
+    padding: 11px;
+
+    border: 1px solid #d8e3e9;
+    border-radius: 8px;
+
+    font: inherit;
+}
+
+/* ========================================
+   ORDER HISTORY
+======================================== */
+
+.order-history-card {
+    padding: 15px;
+    margin: 12px 0;
+}
+
+.order-history-card h3 {
+    color: #075b91;
+}
+
+/* ========================================
+   OPERATOR PRODUCT FORM
+======================================== */
+
+.operator-product-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin: 18px 0;
+}
+
+.operator-product-form label {
+    display: grid;
+    gap: 6px;
+}
+
+/* ========================================
+   OPERATOR PRODUCT LIST
+======================================== */
+
+.operator-product-list {
+    display: grid;
+    gap: 10px;
+}
+
+.operator-product-row,
+.inquiry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px;
+
+    border: 1px solid #e2eaf0;
+    border-radius: 9px;
+
+    margin: 8px 0;
+    flex-wrap: wrap;
+}
+
+.operator-product-row span {
+    flex: 1;
+    display: grid;
+}
+
+.operator-product-row small {
+    color: #6b7e8b;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.operator-product-row button,
+.inquiry-row button,
+.table-wrap button,
+.table-wrap select {
+    padding: 8px 11px;
+
+    border: 1px solid #d5e1e8;
+    border-radius: 7px;
+
+    background: #f4f9fb;
+    cursor: pointer;
+}
+
+.inquiry-row {
+    display: block;
+}
+
+.inquiry-row p {
+    margin: 8px 0;
+}
+
+.inquiry-row button {
+    margin-top: 8px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 760px) {
+
+    .member-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .operator-product-form {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dash-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-main {
+        margin: 25px auto;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}
